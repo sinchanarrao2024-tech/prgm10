@@ -19,7 +19,7 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo "Checking Python syntax..."
-                bat 'C:\Users\Sinchana R Rao\AppData\Local\Programs\Python\Python315\python.exe'
+                bat 'C:\\Users\\Sinchana R Rao\\AppData\\Local\\Programs\\Python\\Python315\\python.exe'
             }
         }
 
