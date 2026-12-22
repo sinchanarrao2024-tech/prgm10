@@ -16,12 +16,17 @@ pipeline {
             }
         }
 
-        stage('2. Application Build & Test') {
-            steps {
-                echo "Checking Python syntax..."
-                bat 'C:\\Users\\Sinchana R Rao\\AppData\\Local\\Programs\\Python\\Python315\\python.exe'
-            }
+       
+stage('2. Application Build & Test') {
+    steps {
+        echo "Checking Python syntax..."
+
+        withEnv(["PATH+PYTHON=C:/Users/Sinchana R Rao/AppData/Local/Programs/Python/Python315"]) {
+            bat 'python -m py_compile app.py'
         }
+    }
+}
+
 
         stage('3. Build & Tag Docker Image') {
             steps {
